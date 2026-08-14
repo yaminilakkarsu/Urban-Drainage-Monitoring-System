@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citizen Portal – UDIRMS Warangal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06090f;--bg2:#0d1526;--card:#0f1b2d;--card2:#162035;--border:#1a3050;--border2:#234268;--accent:#10d9a0;--blue:#00d4ff;--red:#ef4444;--yellow:#fbbf24;--orange:#f97316;--green:#10d9a0;--green2:#059669;--text:#dde6f0;--muted:#4e6a8a;--muted2:#7a96b4;--r:14px;--rs:9px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;min-height:100vh}
+h1,h2,h3,h4{font-family:'Syne',sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── AUTH ── */
+#auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse 100% 70% at 50% -10%,#051a2a 0%,var(--bg) 65%)}
+.ag{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(16,217,160,.025)1px,transparent 1px),linear-gradient(90deg,rgba(16,217,160,.025)1px,transparent 1px);background-size:52px 52px}
+.aglow{position:fixed;top:-150px;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(16,217,160,.09)0%,transparent 70%);pointer-events:none}
+.aw{position:relative;z-index:2;width:100%;max-width:460px;animation:su .45s ease}
+@keyframes su{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.bk{display:inline-flex;align-items:center;gap:7px;color:var(--muted2);font-size:13px;margin-bottom:14px;text-decoration:none;transition:color .2s}
+.bk:hover{color:var(--accent)}
+.ac{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:32px;box-shadow:0 32px 80px rgba(0,0,0,.7)}
+.alogo{display:flex;align-items:center;gap:11px;margin-bottom:24px}
+.alogo-icon{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--green),#0ea5e9);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 20px rgba(16,217,160,.28);flex-shrink:0}
+.alogo h2{font-size:15.5px;line-height:1.3}
+.alogo span{font-size:11.5px;color:var(--muted2)}
+.itabs{display:flex;gap:4px;background:var(--bg2);border-radius:9px;padding:3px;margin-bottom:20px}
+.itab{flex:1;padding:8px;border:none;background:transparent;color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;border-radius:7px;cursor:pointer;transition:all .2s}
+.itab.active{background:var(--green2);color:#fff;font-weight:600}
+.step{display:none}.step.active{display:block}
+.fg{margin-bottom:14px;position:relative}
+.fg label{display:block;font-size:12.5px;font-weight:600;color:var(--muted2);margin-bottom:5px;letter-spacing:.03em}
+.fg input,.fg select{width:100%;padding:11px 14px;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s}
+.fg input:focus,.fg select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(16,217,160,.09)}
+.fg input::placeholder{color:var(--muted)}.fg select option{background:var(--bg2)}
+.fg.eye input{padding-right:42px}
+.eye-btn{
+  position:absolute;
+  right:12px;
+  bottom:11px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-size:17px;
+  color:var(--muted2);
+  transition:color .2s;
+  line-height:1;
+}
+.eye-btn:hover{
+  color:var(--accent);
+}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bp{width:100%;padding:13px;background:linear-gradient(135deg,var(--green),#0ea5e9);border:none;border-radius:var(--rs);color:#000;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;cursor:pointer;transition:all .2s;margin-top:4px}
+.bp:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(16,217,160,.28)}
+.bp:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.otp-b{display:flex;gap:9px;justify-content:center;margin:10px 0 14px}
+.otp-b input{width:50px;height:54px;text-align:center;font-size:22px;font-weight:800;font-family:'DM Mono',monospace;background:var(--bg2);border:2px solid var(--border);border-radius:10px;color:var(--accent);outline:none;transition:all .2s}
+.otp-b input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(16,217,160,.15)}
+.oterm{background:#000;border-radius:10px;border:1px solid #0d1a0d;padding:13px 15px;margin-bottom:14px;font-family:'DM Mono',monospace;font-size:12.5px}
+.oterm .tt{color:#555;margin-bottom:8px;border-bottom:1px solid #111;padding-bottom:7px;display:flex;align-items:center;gap:6px}
+.td{width:10px;height:10px;border-radius:50%;display:inline-block}
+.td.r{background:#ff5f57}.td.y{background:#febc2e}.td.g{background:#28c840}
+.tl{color:#7a8a7a;margin-bottom:3px;font-size:12px}
+.totp{color:#00ff88;font-size:19px;font-weight:700;letter-spacing:5px}
+.tw2{color:#f97316;font-size:11px;margin-top:5px}
+.asw{text-align:center;margin-top:12px;font-size:13px;color:var(--muted2)}
+.asw span{color:var(--accent);cursor:pointer;font-weight:600}
+
+/* ── APP ── */
+#app-page{display:none;height:100vh;overflow:hidden}
+#app-page.active{display:flex}
+.sb{width:230px;min-width:230px;height:100vh;background:var(--card);border-right:1px solid var(--border);display:flex;flex-direction:column}
+.sbhd{padding:16px 14px 12px;border-bottom:1px solid var(--border)}
+.sblogo{display:flex;align-items:center;gap:9px}
+.sblogo-icon{width:33px;height:33px;border-radius:8px;background:linear-gradient(135deg,var(--green),#0ea5e9);display:grid;place-items:center;font-size:14px}
+.sblogo h2{font-size:12.5px;line-height:1.3}
+.sblogo span{font-size:11px;color:var(--muted)}
+.sbuser{margin:10px 9px;padding:10px 11px;border-radius:10px;background:var(--bg2);border:1px solid var(--border)}
+.sbav{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:15px;background:rgba(16,217,160,.14);flex-shrink:0}
+.sbutop{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.sbname{font-weight:700;font-size:13px;font-family:'Syne',sans-serif}
+.sbrole{font-size:11px;color:var(--accent)}
+.sbmeta{font-size:11px;color:var(--muted)}
+.sbnav{flex:1;padding:5px 9px;overflow-y:auto}
+.nlbl{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:12px 7px 4px}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted2);transition:all .17s;margin-bottom:2px;border:none;background:transparent;width:100%;text-align:left;font-family:'DM Sans',sans-serif}
+.ni:hover{background:var(--bg2);color:var(--text)}
+.ni.active{background:rgba(16,217,160,.1);color:var(--accent)}
+.nico{font-size:15px;width:19px;text-align:center}
+.nb{margin-left:auto;font-size:11px;font-weight:700;border-radius:10px;padding:2px 7px;min-width:20px;text-align:center}
+.nb.red{background:var(--red);color:#fff}.nb.yel{background:var(--yellow);color:#000}.nb.grn{background:var(--green2);color:#fff}
+.sbft{padding:9px;border-top:1px solid var(--border)}
+.blog{width:100%;padding:9px;border:1px solid var(--border);background:transparent;border-radius:8px;color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .18s}
+.blog:hover{background:rgba(239,68,68,.08);border-color:var(--red);color:var(--red)}
+.main{flex:1;height:100vh;overflow-y:auto;background:var(--bg);display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(6,9,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-size:18px;font-family:'Syne',sans-serif;font-weight:700}
+.topbar-r{display:flex;align-items:center;gap:11px}
+.nbtn{position:relative;background:var(--card);border:1px solid var(--border);width:36px;height:36px;border-radius:8px;display:grid;place-items:center;cursor:pointer;font-size:15px;transition:all .18s}
+.nbtn:hover{border-color:var(--accent)}
+.ndot{position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--bg);display:none}
+.ndot.on{display:block}
+.sec{display:none;padding:24px;animation:fi .28s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sechd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.sechd h2{font-size:20px}
+.sechd p{color:var(--muted2);font-size:13px;margin-top:2px}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:24px}
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:17px;position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:2.5px}
+.sc.s1::after{background:var(--blue)}.sc.s2::after{background:var(--yellow)}.sc.s3::after{background:var(--orange)}.sc.s4::after{background:var(--green)}
+.sci{font-size:24px;margin-bottom:8px}
+.sv{font-size:28px;font-weight:800;font-family:'Syne',sans-serif;line-height:1}
+.sl{font-size:12px;color:var(--muted2);margin-top:3px}
+.fbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.fbar select,.fbar input{padding:8px 13px;background:var(--card);border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.fbar select:focus,.fbar input:focus{border-color:var(--accent)}
+.fbar select option{background:var(--card)}
+.bta{padding:9px 17px;border:none;border-radius:8px;color:#000;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;background:linear-gradient(135deg,var(--green),#0ea5e9)}
+.bta:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(16,217,160,.25)}
+.bsm{padding:6px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;transition:all .17s;white-space:nowrap}
+.bsm:hover{border-color:var(--accent);color:var(--accent)}
+.bsm.d:hover{border-color:var(--red);color:var(--red)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:15px}
+.ccard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:17px;transition:all .22s;position:relative;overflow:hidden}
+.ccard:hover{border-color:rgba(16,217,160,.28);box-shadow:0 6px 28px rgba(0,0,0,.35);transform:translateY(-2px)}
+.ccard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.ccard.pending::before{background:var(--yellow)}.ccard.in-progress::before{background:var(--blue)}.ccard.resolved::before{background:var(--orange)}.ccard.confirmed::before{background:var(--green)}.ccard.del-req::before{background:var(--red)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.cid{font-size:11.5px;color:var(--muted2);font-family:'DM Mono',monospace}
+.cst{font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.cst.pending{background:rgba(251,191,36,.14);color:var(--yellow)}.cst.in-progress{background:rgba(0,212,255,.12);color:var(--blue)}.cst.resolved{background:rgba(249,115,22,.14);color:var(--orange)}.cst.confirmed{background:rgba(16,217,160,.14);color:var(--green)}.cst.del-req{background:rgba(239,68,68,.14);color:var(--red)}
+.cprob{font-size:14.5px;font-weight:700;margin-bottom:9px;font-family:'Syne',sans-serif;line-height:1.35}
+.cmeta{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.cmr{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;color:var(--muted2)}
+.cmr strong{color:var(--text);font-weight:500}
+.cbadge{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:4px 9px;font-size:11.5px;margin-top:7px;font-weight:600}
+.dtag{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.25);color:#a78bfa;border-radius:5px;font-size:11px;font-weight:700;padding:2px 7px;margin-left:4px}
+.cimg{width:100%;max-height:120px;object-fit:cover;border-radius:7px;border:1px solid var(--border);cursor:pointer;margin-top:9px}
+.noimg{height:56px;background:var(--bg2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);border:1px dashed var(--border);margin-top:9px}
+.proof-box{background:rgba(16,217,160,.06);border:1px solid rgba(16,217,160,.2);border-radius:8px;padding:9px 11px;margin-top:9px}
+.proof-title{font-size:11.5px;color:var(--green);font-weight:700;margin-bottom:5px}
+.del-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:8px;padding:9px 11px;margin-top:9px}
+.del-title{font-size:11.5px;color:var(--red);font-weight:700;margin-bottom:5px}
+.cacts{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+/* SUBMIT */
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px;max-width:640px}
+.fcard h3{font-size:18px;margin-bottom:4px}
+.fcard>p{color:var(--muted2);font-size:13px;margin-bottom:20px}
+.cprev{background:rgba(16,217,160,.06);border:1px solid rgba(16,217,160,.2);border-radius:8px;padding:11px 14px;margin-bottom:14px;display:none}
+.cprev.show{display:block}
+.cprev p{font-size:11.5px;color:var(--muted2);margin-bottom:2px}
+.cprev strong{color:var(--green);font-size:14.5px}
+/* AUTO GPS BAR */
+.gps-bar{border-radius:9px;padding:12px 14px;margin-bottom:14px;border:1px solid var(--border2);background:var(--bg2);font-size:13px}
+.gps-bar.tracking{border-color:rgba(0,212,255,.3);background:rgba(0,212,255,.05)}
+.gps-bar.got{border-color:rgba(16,217,160,.35);background:rgba(16,217,160,.06)}
+.gps-bar.failed{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.05)}
+.gps-bar-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.gps-bar-top span{font-size:17px}
+.gps-bar-title{font-weight:600;font-size:13.5px}
+.gps-detail{font-size:12px;color:var(--muted2);line-height:1.7}
+.gps-detail strong{color:var(--text);font-family:'DM Mono',monospace}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.uzbox{border:2px dashed var(--border2);border-radius:9px;padding:20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg2)}
+.uzbox:hover,.uzbox.drag{border-color:var(--accent);background:rgba(16,217,160,.04)}
+.uzbox input{display:none}
+.uzbox .uzi{font-size:26px;margin-bottom:6px}
+.uzbox p{color:var(--muted2);font-size:13px}
+.uzbox small{color:var(--muted);font-size:12px}
+.req{background:rgba(239,68,68,.12);color:var(--red);font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;margin-left:6px}
+#imgp{display:none;width:100%;max-height:150px;object-fit:cover;border-radius:7px;margin-top:9px;border:1px solid var(--border)}
+/* NOTIFICATIONS */
+.nfpanel{background:var(--card);border:1px solid var(--border);border-radius:var(--r);max-width:580px}
+.nfhd{padding:14px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.nfitem{padding:12px 17px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;transition:background .17s;cursor:pointer}
+.nfitem:hover{background:var(--bg2)}
+.nfitem.unread{background:rgba(16,217,160,.04)}
+.nfitem:last-child{border-bottom:none}
+.nfav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex-shrink:0;background:rgba(16,217,160,.14)}
+.nfbody strong{font-size:13px;font-weight:600;display:block;margin-bottom:2px}
+.nfbody p{font-size:12px;color:var(--muted2)}
+.nftime{font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.bclr{font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.bclr:hover{color:var(--red)}
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.76);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px}
+.mo.active{display:flex}
+.md{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:25px;max-width:480px;width:100%;animation:su .3s ease;max-height:90vh;overflow-y:auto}
+.md h3{margin-bottom:9px;font-size:18px}
+.md>p{color:var(--muted2);font-size:13.5px;margin-bottom:16px}
+.mdacts{display:flex;gap:9px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.bcan{padding:9px 17px;border:1.5px solid var(--border);background:var(--bg2);border-radius:8px;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif}
+.bdan{padding:9px 17px;background:var(--red);border:none;border-radius:8px;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600}
+.bgrn{padding:9px 17px;background:var(--green2);border:none;border-radius:8px;color:#fff;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600}
+.bgrn:hover{background:var(--green)}
+/* TOAST */
+.tw{position:fixed;bottom:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.tos{background:var(--card2);border:1px solid var(--border2);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;max-width:340px;box-shadow:0 6px 28px rgba(0,0,0,.45);animation:tin .3s ease;font-size:13.5px;pointer-events:all}
+@keyframes tin{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+.tos.success{border-color:rgba(16,217,160,.28)}.tos.error{border-color:rgba(239,68,68,.28)}.tos.info{border-color:rgba(0,212,255,.28)}.tos.warn{border-color:rgba(251,191,36,.28)}
+.empty{text-align:center;padding:50px 20px;color:var(--muted2);grid-column:1/-1}
+.ei{font-size:42px;margin-bottom:10px}
+.ldr{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:400;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.ldr.on{display:flex}
+.spin{width:42px;height:42px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:768px){.sb{display:none}.srow{grid-template-columns:1fr 1fr}.sec{padding:14px}.frow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="ldr" id="ldr"><div class="spin"></div><span style="color:var(--muted2);font-size:14px">Loading…</span></div>
+
+<!-- ══ AUTH ══ -->
+<div id="auth-page">
+  <div class="ag"></div><div class="aglow"></div>
+  <div class="aw">
+    <a href="/" class="bk">← Home</a>
+    <div class="ac">
+      <div class="alogo">
+        <div class="alogo-icon">🧑</div>
+        <div><h2>Citizen Portal</h2><span>Urban Drainage Issue Reporting – Warangal</span></div>
+      </div>
+      <div class="itabs">
+        <button class="itab active" onclick="cTab('login')">Login</button>
+        <button class="itab" onclick="cTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="step active" id="sl">
+        <div class="fg"><label>Email or Phone Number</label><input type="text" id="li" placeholder="email@example.com or 9XXXXXXXXX" onkeydown="if(event.key==='Enter')doLogin()"></div>
+        <div class="fg eye"><label>Password</label>
+          <input type="password" id="lp" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="eye-btn" onclick="tog('lp',this)" type="button">👁️</button>
+        </div>
+        <button class="bp" onclick="doLogin()">Login →</button>
+        <p class="asw">No account? <span onclick="cTab('signup')">Sign Up</span></p>
+      </div>
+
+       <!-- SIGNUP STEP 1 -->
+      <div class="step" id="ss1">
+        <div class="frow">
+          <div class="fg"><label>Full Name</label><input type="text" id="sn" placeholder="e.g. Ravi Kumar"></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" id="sph" placeholder="9XXXXXXXXX" maxlength="10"></div>
+        </div>
+        <div class="fg"><label>Email Address</label><input type="email" id="se" placeholder="you@example.com"></div>
+        <button class="bp" onclick="sendOTP()">Send OTP →</button>
+        <p class="asw">Already registered? <span onclick="cTab('login')">Login</span></p>
+      </div>
+
+      <!-- SIGNUP STEP 2 OTP -->
+      <div class="step" id="ss2">
+        <p style="font-size:13.5px;margin-bottom:12px">Enter the 6-digit OTP sent to your phone</p>
+        <div class="oterm">
+         
+          <div class="tl">Sending OTP to <strong id="oph" style="color:#aaa"></strong>…</div>
+          <div class="tl">OTP generated successfully ✓</div>
+          <div class="tl" style="margin-top:5px"><span class="totp" id="ov"></span></div>
+          <div class="tw2">⚠ Valid for 5 minutes. Do not share with anyone.</div>
+        </div>
+        <div class="otp-b" id="oinputs">
+          <input type="text" maxlength="1" oninput="on(this,0)" onkeydown="ob(event,0)">
+          <input type="text" maxlength="1" oninput="on(this,1)" onkeydown="ob(event,1)">
+          <input type="text" maxlength="1" oninput="on(this,2)" onkeydown="ob(event,2)">
+          <input type="text" maxlength="1" oninput="on(this,3)" onkeydown="ob(event,3)">
+          <input type="text" maxlength="1" oninput="on(this,4)" onkeydown="ob(event,4)">
+          <input type="text" maxlength="1" oninput="on(this,5)" onkeydown="ob(event,5)">
+        </div>
+        <button class="bp" onclick="verOTP()">Verify OTP →</button>
+        <p class="asw"><span onclick="resOTP()">Resend OTP</span> &nbsp;|&nbsp; <span onclick="cTab('signup')">← Back</span></p>
+      </div>
+
+      <!-- SIGNUP 3 PASSWORD -->
+      <div class="step" id="ss3">
+        <p style="color:var(--green);font-size:13.5px;margin-bottom:16px">✅ OTP verified! Create your password to complete registration.</p>
+        <div class="fg eye"><label>Create Password</label>
+          <input type="password" id="spw" placeholder="Minimum 6 characters">
+          <button class="eye-btn" onclick="tog('spw',this)" type="button">👁️</button>
+        </div>
+        <div class="fg eye"><label>Confirm Password</label>
+          <input type="password" id="spw2" placeholder="Re-enter your password">
+          <button class="eye-btn" onclick="tog('spw2',this)" type="button">👁️</button>
+        </div>
+        <button class="bp" onclick="doSignup()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app-page">
+  <nav class="sb">
+    <div class="sbhd">
+      <div class="sblogo">
+        <div class="sblogo-icon">🌊</div>
+        <div><h2>UDIRMS</h2><span>Citizen Portal</span></div>
+      </div>
+    </div>
+    <div class="sbuser">
+      <div class="sbutop"><div class="sbav">🧑</div><div><div class="sbname" id="sbn">—</div><div class="sbrole">🧑 Citizen</div></div></div>
+      <div class="sbmeta" id="sbm">—</div>
+    </div>
+    <div class="sbnav">
+      <div class="nlbl">Menu</div>
+      <button class="ni active" onclick="showSec('dash')"><span class="nico">📊</span>Dashboard</button>
+      <button class="ni" onclick="showSec('comps')"><span class="nico">📋</span>My Complaints<span class="nb red" id="bc">0</span></button>
+      <button class="ni" onclick="showSec('sub')"><span class="nico">➕</span>Report Issue</button>
+      <button class="ni" onclick="showSec('notifs')"><span class="nico">🔔</span>Notifications<span class="nb yel" id="bn" style="display:none">0</span></button>
+    </div>
+    <div class="sbft"><button class="blog" onclick="doLogout()">⬅ Logout</button></div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="tit">Dashboard</div>
+      <div class="topbar-r">
+        <div class="nbtn" onclick="showSec('notifs')">🔔<span class="ndot" id="ndot"></span></div>
+        <div style="font-size:13px;color:var(--muted2)" id="tu">—</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="sec active" id="sec-dash">
+      <div class="sechd"><div><h2>My Dashboard</h2><p id="dsub">Welcome!</p></div></div>
+      <div class="srow">
+        <div class="sc s1"><div class="sci">📋</div><div class="sv" id="s1">0</div><div class="sl">Total Submitted</div></div>
+        <div class="sc s2"><div class="sci">⏳</div><div class="sv" id="s2">0</div><div class="sl">Pending</div></div>
+        <div class="sc s3"><div class="sci">📸</div><div class="sv" id="s3">0</div><div class="sl">Awaiting Confirm</div></div>
+        <div class="sc s4"><div class="sci">✅</div><div class="sv" id="s4">0</div><div class="sl">Confirmed Resolved</div></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <h3 style="font-size:15px">Recent Complaints</h3>
+        <button class="bta" onclick="showSec('sub')">+ Report Issue</button>
+      </div>
+      <div class="cgrid" id="rgrid"></div>
+    </div>
+
+    <!-- MY COMPLAINTS -->
+    <div class="sec" id="sec-comps">
+      <div class="sechd"><div><h2>My Complaints</h2><p>All issues you have reported</p></div><button class="bta" onclick="showSec('sub')">+ New</button></div>
+      <div class="fbar">
+        <select id="ffs" onchange="renderComps()"><option value="">All Status</option><option value="pending">Pending</option><option value="in-progress">In Progress</option><option value="resolved">Awaiting Confirm</option><option value="confirmed">Confirmed ✅</option></select>
+        <input type="text" id="ffsq" placeholder="🔍 Search…" oninput="renderComps()">
+      </div>
+      <div class="cgrid" id="cgrid"></div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="sec" id="sec-sub">
+      <div class="sechd"><div><h2>Report New Issue</h2><p>Your location is captured automatically when you submit</p></div></div>
+      <div class="fcard">
+        <h3>Drainage Issue Details</h3>
+        <p>Fill the form.</p>
+        <p> <b> <font color="red">*Reporting Fake Complaints is Strictly Prohibited*</font> </b></p>
+        <div class="fg"><label>Problem Description *</label>
+          <input type="text" id="fp" placeholder="e.g. Blocked drain causing flooding near bus stop">
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Division / Area *</label>
+            <select id="fdiv" onchange="onDiv()">
+              <option value="">-- Select Division --</option>
+              <option value="KU">Division 56 – KU (Kakatiya University)</option>
+              <option value="Gopalpur">Division 64 – Gopalpur</option>
+              <option value="Waddepally">Division 34 – Waddepally</option>
+              <option value="Hanamkonda Chowrastha">Division 25 – Hanamkonda Chowrastha</option>
+            </select>
+          </div>
+          <div class="fg"><label>Street / Landmark *</label>
+            <input type="text" id="fst" placeholder="e.g. Near Government School">
+          </div>
+        </div>
+
+        <!-- Auto-assigned corporator -->
+        <div class="cprev" id="cprev">
+          <p> Auto-Assigned Corporator</p>
+          <strong id="cpn">—</strong>
+          <span class="dtag" id="cpd">—</span>
+        </div>
+
+        <!-- AUTO GPS STATUS (no button) -->
+        <div class="fg">
+          <label>Your Live Location <span style="color:var(--muted2);font-size:12px;font-weight:400"></span></label>
+          <div class="gps-bar tracking" id="gps-bar">
+            <div class="gps-bar-top">
+              <span></span>
+              <div class="gps-bar-title" id="gps-title">Acquiring your location…</div>
+              <span class="pulse" id="gps-pulse"></span>
+            </div>
+            <div class="gps-detail" id="gps-detail">Please allow location access when your browser prompts.</div>
+          </div>
+          <input type="hidden" id="hlat"><input type="hidden" id="hlng">
+          <input type="hidden" id="hgps"><input type="hidden" id="haddr"><input type="hidden" id="hacc">
+        </div>
+
+        <!-- Photo -->
+        <div class="fg">
+          <label>Photo Evidence <span class="req">REQUIRED</span></label>
+          <div class="uzbox" id="uz" onclick="document.getElementById('fi').click()" ondragover="dov(event)" ondragleave="dlv()" ondrop="drp(event)">
+            <div class="uzi">📸</div>
+            <p>Click or drag & drop photo</p>
+            <small>JPG, PNG — Max 5MB</small>
+            <input type="file" id="fi" accept="image/*" onchange="pi(event)">
+          </div>
+          <img id="imgp" alt="Preview">
+        </div>
+
+        <button class="bp" onclick="submitComplaint()">Submit Complaint →</button>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="sec" id="sec-notifs">
+      <div class="sechd"><div><h2>Notifications</h2><p>Real-time updates on your complaints</p></div>
+        <button class="bclr" onclick="clearNotifs()">Mark All Read</button>
+      </div>
+      <div class="nfpanel"><div id="nfl"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="mo" id="mconf">
+  <div class="md">
+    <h3>✅ Confirm Issue Resolved</h3>
+    <p>The corporator uploaded resolution proof. Verify and confirm.</p>
+    <img id="cimg" style="width:100%;max-height:190px;object-fit:cover;border-radius:9px;border:1px solid var(--border);margin-bottom:11px" alt="Proof">
+    <div id="cnote" style="background:var(--bg2);border-radius:8px;padding:10px 13px;font-size:13px;color:var(--muted2);margin-bottom:6px"></div>
+    <div class="mdacts">
+      <button class="bcan" onclick="markNotResolved()">❌ Not Yet Resolved</button>
+      <button class="bgrn" onclick="doConfirm()">✅ Confirm Resolved</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="mo" id="mdel">
+  <div class="md">
+    <h3>🗑 Approve Deletion?</h3>
+    <p>The corporator has requested to delete complaint <strong id="dcid"></strong>. Approving will permanently remove it.</p>
+    <div class="mdacts">
+      <button class="bcan" onclick="doReject()">❌ Reject – Keep Complaint</button>
+      <button class="bdan" onclick="doApprove()">✅ Approve Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="mo" id="mimg" onclick="clo('mimg')" style="background:rgba(0,0,0,.9)">
+  <img id="mie" style="max-width:90vw;max-height:88vh;border-radius:12px;object-fit:contain" alt="">
+</div>
+
+<div class="tw" id="tw"></div>
+
+<script>
+const API = '';
+let tok = localStorage.getItem('udirms_tok') || '';
+let usr = JSON.parse(localStorage.getItem('udirms_usr') || 'null');
+let allC = [], sphn = '';
+let pConf = null, pDel = null, pDelCid = null;
+let gpsLat = null, gpsLng = null, gpsStr = '', gpsAddr = '', gpsAcc = null;
+let gpsReady = false;
+let notifPollTimer = null;
+let divs = {};
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', async () => {
+  const dr = await fetch('/api/divisions').then(r=>r.json()).catch(()=>({divisions:{}}));
+  divs = dr.divisions || {};
+  if (tok && usr && usr.role === 'citizen') showApp();
+  else document.getElementById('auth-page').style.display='flex';
+});
+
+function tog(id, btn) {
+  const i=document.getElementById(id);
+  i.type = i.type==='password' ? (btn.textContent='🙈','text') : (btn.textContent='👁️','password');
+}
+function on(el,i){el.value=el.value.replace(/\D/g,'');if(el.value&&i<5)document.querySelectorAll('#oinputs input')[i+1].focus()}
+function ob(e,i){if(e.key==='Backspace'&&!e.target.value&&i>0)document.querySelectorAll('#oinputs input')[i-1].focus()}
+function v(id){return document.getElementById(id).value.trim()}
+
+
+// ── AUTH ──
+function cTab(t){
+  document.querySelectorAll('.itab').forEach((x,i)=>x.classList.toggle('active',(t==='login'&&i===0)||(t==='signup'&&i===1)));
+  ['sl','ss1','ss2','ss3'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(t==='login'?'sl':'ss1').classList.add('active');
+}
+async function doLogin(){
+  const identifier=v('li'), pass=v('lp');
+  if(!identifier||!pass){toast('error','❌','Fill all fields');return}
+  ld(true);
+  try{
+    const r=await api('/api/auth/login','POST',{identifier,password:pass});
+    if(!r.success){toast('error','❌',r.message);return}
+    tok=r.token;usr=r.user;
+    localStorage.setItem('udirms_tok',tok);localStorage.setItem('udirms_usr',JSON.stringify(usr));
+    toast('success','✅','Login successful!');setTimeout(showApp,500);
+  }finally{ld(false)}
+}
+async function sendOTP(){
+  const name=v('sn'),phone=v('sph'),email=v('se');
+  if(!name||!phone||!email){toast('error','❌','Fill all fields');return}
+  if(phone.length!==10||!/^\d+$/.test(phone)){toast('error','❌','Enter valid 10-digit phone');return}
+  ld(true);
+  try{
+    const r=await api('/api/auth/send-otp','POST',{name,phone,email});
+    if(!r.success){toast('error','❌',r.message);return}
+    sphn=phone;
+    document.getElementById('oph').textContent=phone;
+    document.getElementById('ov').textContent=r.otp||'——————';
+    document.getElementById('ss1').classList.remove('active');
+    document.getElementById('ss2').classList.add('active');
+    document.querySelectorAll('#oinputs input').forEach(i=>i.value='');
+    document.querySelectorAll('#oinputs input')[0].focus();
+    toast('info','📱','OTP sent to '+phone);
+  }finally{ld(false)}
+}
+async function resOTP(){
+  ld(true);
+  try{
+    const r=await api('/api/auth/resend-otp','POST',{phone:sphn});
+    if(!r.success){toast('error','❌',r.message);return}
+    document.getElementById('ov').textContent=r.otp||'——————';
+    document.querySelectorAll('#oinputs input').forEach(i=>i.value='');
+    document.querySelectorAll('#oinputs input')[0].focus();
+    toast('info','🔄','New OTP sent!');
+  }finally{ld(false)}
+}
+async function verOTP(){
+  const otp=Array.from(document.querySelectorAll('#oinputs input')).map(i=>i.value).join('');
+  if(otp.length<6){toast('error','❌','Enter all 6 digits');return}
+  ld(true);
+  try{
+    const r=await api('/api/auth/verify-otp','POST',{phone:sphn,otp});
+    if(!r.success){toast('error','❌',r.message);return}
+    document.getElementById('ss2').classList.remove('active');
+    document.getElementById('ss3').classList.add('active');
+    toast('success','✅','OTP verified!');
+  }finally{ld(false)}
+}
+async function doSignup(){
+  const pw=v('spw'),pw2=v('spw2');
+  if(!pw||pw.length<6){toast('error','❌','Password min 6 chars');return}
+  if(pw!==pw2){toast('error','❌','Passwords do not match');return}
+  ld(true);
+  try{
+    const r=await api('/api/auth/signup','POST',{phone:sphn,password:pw,confirm:pw2});
+    if(!r.success){toast('error','❌',r.message);return}
+    tok=r.token;usr=r.user;
+    localStorage.setItem('udirms_tok',tok);localStorage.setItem('udirms_usr',JSON.stringify(usr));
+    toast('success','🎉','Account created! Welcome!');setTimeout(showApp,600);
+  }finally{ld(false)}
+}
+function doLogout(){
+  clearInterval(notifPollTimer);
+  localStorage.removeItem('udirms_tok');localStorage.removeItem('udirms_usr');
+  tok='';usr=null;gpsReady=false;
+  document.getElementById('app-page').classList.remove('active');
+  document.getElementById('auth-page').style.display='flex';
+  cTab('login');
+  ['li','lp','sn','sph','se','spw','spw2'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+}
+
+// ── APP INIT ──
+function showApp(){
+  document.getElementById('auth-page').style.display='none';
+  document.getElementById('app-page').classList.add('active');
+  document.getElementById('sbn').textContent=usr.name;
+  document.getElementById('sbm').textContent=usr.email;
+  document.getElementById('tu').textContent=usr.name;
+  document.getElementById('dsub').textContent=`Welcome, ${usr.name}! Track your complaints below.`;
+  loadAll();
+  startGPS();           // auto start GPS silently
+  startNotifPoll();     // poll notifications every 15s
+}
+async function loadAll(){
+  await Promise.all([loadComps(), loadStats(), loadNotifCount()]);
+}
+
+// ── AUTO GPS (starts immediately, silent, no button) ──
+function startGPS(){
+  const bar   = document.getElementById('gps-bar');
+  const title = document.getElementById('gps-title');
+  const detail= document.getElementById('gps-detail');
+  const pulse = document.getElementById('gps-pulse');
+  if(!navigator.geolocation){
+    bar.className='gps-bar failed';
+    title.textContent='❌ GPS unavailable';
+    detail.textContent='Your browser does not support geolocation. Division coordinates will be used.';
+    pulse.style.display='none';
+    return;
+  }
+  bar.className='gps-bar tracking';
+  title.textContent='📡 Acquiring your exact location…';
+  detail.textContent='Allow location access if prompted by your browser.';
+
+  navigator.geolocation.getCurrentPosition(
+    async pos=>{
+      gpsLat = pos.coords.latitude;
+      gpsLng = pos.coords.longitude;
+      gpsAcc = Math.round(pos.coords.accuracy);
+      gpsStr = `${gpsLat.toFixed(6)}° N, ${gpsLng.toFixed(6)}° E`;
+      gpsReady = true;
+      pulse.style.display='none';
+      bar.className='gps-bar got';
+      title.textContent='✅ Location Acquired';
+      detail.innerHTML=`<strong>${gpsStr}</strong><br>Accuracy: ±${gpsAcc} meters | Lat: ${gpsLat.toFixed(6)} | Lng: ${gpsLng.toFixed(6)}<br><a href="https://www.google.com/maps?q=${gpsLat},${gpsLng}&z=18" target="_blank" style="color:var(--blue);font-size:12px">🗺 View on Google Maps</a>`;
+      // Set hidden inputs
+      document.getElementById('hlat').value=gpsLat;
+      document.getElementById('hlng').value=gpsLng;
+      document.getElementById('hgps').value=gpsStr;
+      document.getElementById('hacc').value=gpsAcc;
+      // Reverse geocode silently
+      try{
+        const rg=await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${gpsLat}&lon=${gpsLng}&format=json`,{headers:{'Accept-Language':'en'}});
+        const geo=await rg.json();
+        gpsAddr=geo.display_name||gpsStr;
+        document.getElementById('haddr').value=gpsAddr;
+        detail.innerHTML=`<strong>${gpsStr}</strong><br>🏠 ${gpsAddr}<br>Accuracy: ±${gpsAcc}m<br><a href="https://www.google.com/maps?q=${gpsLat},${gpsLng}&z=18" target="_blank" style="color:var(--blue);font-size:12px">🗺 View on Google Maps</a>`;
+      }catch(e){
+        gpsAddr=gpsStr;
+        document.getElementById('haddr').value=gpsAddr;
+      }
+    },
+    err=>{
+      pulse.style.display='none';
+      bar.className='gps-bar failed';
+      const msgs={1:'Location access denied. Please allow in browser settings. Division GPS will be used.',2:'Location unavailable. Division GPS will be used.',3:'Location request timed out. Division GPS will be used.'};
+      title.textContent='⚠️ Location Not Available';
+      detail.textContent=msgs[err.code]||'GPS error. Division coordinates will be used.';
+    },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0}
+  );
+}
+
+// ── NAVIGATION ──
+function showSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const T={dash:'Dashboard',comps:'My Complaints',sub:'Report Issue',notifs:'Notifications'};
+  document.getElementById('tit').textContent=T[id]||id;
+  if(id==='notifs'){loadNotifs();markAllRead();}
+  if(id==='comps'){loadComps();}
+  if(id==='dash'){loadAll();}
+  if(id==='sub') startGPS();  // re-acquire GPS when opening form
+}
+
+// ── DIV CHANGE ──
+function onDiv(){
+  const div=document.getElementById('fdiv').value;
+  const cp=document.getElementById('cprev');
+  if(div&&divs[div]){
+    const d=divs[div];
+    document.getElementById('cpn').textContent=d.corporator;
+    document.getElementById('cpd').textContent=d.num;
+    cp.classList.add('show');
+  } else {
+    cp.classList.remove('show');
+  }
+}
+
+// ── IMAGE UPLOAD ──
+function dov(e){e.preventDefault();document.getElementById('uz').classList.add('drag')}
+function dlv(){document.getElementById('uz').classList.remove('drag')}
+function drp(e){e.preventDefault();dlv();if(e.dataTransfer.files[0])hi(e.dataTransfer.files[0])}
+function pi(e){if(e.target.files[0])hi(e.target.files[0])}
+function hi(f){
+  if(!f)return;
+  if(f.size>5*1024*1024){toast('error','❌','Image too large (max 5MB)');return}
+  const r=new FileReader();
+  r.onload=ev=>{const i=document.getElementById('imgp');i.src=ev.target.result;i.style.display='block';document.getElementById('uz').style.borderColor='var(--accent)'};
+  r.readAsDataURL(f);
+}
+
+// ── SUBMIT ──
+async function submitComplaint(){
+  const prob=v('fp'), area=v('fdiv'), st=v('fst');
+  const imgEl=document.getElementById('imgp');
+  if(!prob){toast('error','❌','Enter problem description');return}
+  if(!area){toast('error','❌','Select a division');return}
+  if(!st){toast('error','❌','Enter street/landmark');return}
+  if(!imgEl.src||imgEl.style.display==='none'){toast('error','⚠️','Photo evidence is required');return}
+
+  const lat   = document.getElementById('hlat').value || null;
+  const lng   = document.getElementById('hlng').value || null;
+  const gps   = document.getElementById('hgps').value || (divs[area]?.gps||'');
+  const addr  = document.getElementById('haddr').value || (divs[area]?.address||'');
+  const acc   = document.getElementById('hacc').value || null;
+
+  ld(true);
+  try{
+    const r=await api('/api/complaints','POST',{problem:prob,area,street:st,image:imgEl.src,lat:lat?parseFloat(lat):null,lng:lng?parseFloat(lng):null,gps,address:addr,accuracy:acc?parseFloat(acc):null});
+    if(!r.success){toast('error','❌',r.message);return}
+    // Reset
+    ['fp','fst'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fdiv').value='';
+    imgEl.style.display='none';imgEl.src='';
+    document.getElementById('uz').style.borderColor='';
+    document.getElementById('cprev').classList.remove('show');
+    await loadAll();
+    toast('success','✅',`Submitted! Assigned to ${r.complaint.corporator}`);
+    showSec('comps');
+  }finally{ld(false)}
+}
+
+// ── COMPLAINTS ──
+async function loadComps(){
+  try{const r=await api('/api/complaints','GET');if(r.success){allC=r.complaints;renderComps();renderRecent();checkDelReqs();}}catch(e){}
+}
+async function loadStats(){
+  try{const r=await api('/api/stats','GET');if(r.success){document.getElementById('s1').textContent=r.stats.total;document.getElementById('s2').textContent=r.stats.pending;document.getElementById('s3').textContent=r.stats.resolved;document.getElementById('s4').textContent=r.stats.confirmed;document.getElementById('bc').textContent=r.stats.total;}}catch(e){}
+}
+function checkDelReqs(){
+  const dr=allC.filter(c=>c.deleteRequested);
+  dr.forEach(c=>{if(!document.querySelector(`[data-drid="${c.id}"]`)){addLocalNotif('⚠️',`Corporator requested deletion of ${c.complaintId}. Tap to review.`);}});
+}
+function renderComps(){
+  const sf=v('ffs'),sq=document.getElementById('ffsq').value.toLowerCase();
+  let list=allC.filter(c=>{if(sf&&c.status!==sf)return false;if(sq&&!c.problem.toLowerCase().includes(sq))return false;return true;});
+  const g=document.getElementById('cgrid');
+  g.innerHTML=list.length?list.map(cardH).join(''):`<div class="empty"><div class="ei">📭</div><p>No complaints found</p></div>`;
+}
+function renderRecent(){
+  const g=document.getElementById('rgrid');
+  const list=allC.slice(0,3);
+  g.innerHTML=list.length?list.map(cardH).join(''):`<div class="empty"><div class="ei">🌊</div><p>No complaints yet. <span style="color:var(--accent);cursor:pointer" onclick="showSec('sub')">Report an issue →</span></p></div>`;
+}
+const divColors={KU:'#00d4ff',Gopalpur:'#10d9a0',Waddepally:'#f97316','Hanamkonda Chowrastha':'#fbbf24'};
+function cardH(c){
+  const color=divColors[c.area]||'#00d4ff';
+  const dt=new Date(c.submittedAt);
+  const ds=dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const ts=dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const isDR=c.deleteRequested;
+  const cls=isDR?'del-req':c.status;
+  const stL={pending:'⏳ Pending','in-progress':'🔄 In Progress',resolved:'📸 Awaiting Confirm',confirmed:'✅ Confirmed'}[c.status]||c.status;
+
+  let proof='';
+  if(c.resolutionImage&&(c.status==='resolved'||c.status==='confirmed')){
+    proof=`<div class="proof-box"><div class="proof-title">📸 Resolution Proof ${c.status==='confirmed'?'<span style="color:var(--green)">– Confirmed ✅</span>':''}</div><img src="${c.resolutionImage}" style="width:100%;max-height:90px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid var(--border)" onclick="bi('${c.resolutionImage}')">${c.resolutionNote?`<p style="font-size:12px;color:var(--muted2);margin-top:5px">📝 ${c.resolutionNote}</p>`:''}</div>`;
+  }
+  let delBox='';
+  if(isDR){
+    delBox=`<div class="del-box" data-drid="${c.id}"><div class="del-title">⚠️ Corporator Requested Deletion</div><p style="font-size:12px;color:var(--muted2);margin-bottom:8px">"${c.deleteRequestedBy}" wants to delete this complaint.</p><div style="display:flex;gap:7px"><button class="bsm d" onclick="openDel('${c.id}','${c.complaintId}')">✅ Approve Delete</button><button class="bsm" onclick="doRejDelId('${c.id}')">❌ Reject</button></div></div>`;
+  }
+  let acts='';
+  if(c.status==='resolved'&&!isDR) acts=`<button class="bsm" style="border-color:var(--green);color:var(--green)" onclick="openConf('${c.id}')">✅ Confirm Resolution</button>`;
+
+  // GPS / Map link
+  const gpsRow=c.gps?`<div class="cmr">🛰 <span style="font-family:'DM Mono',monospace;font-size:11.5px">${c.gps}</span></div>`:'';
+  const addrRow=c.address?`<div class="cmr">🏠 <span style="font-size:11.5px">${c.address.length>60?c.address.substring(0,60)+'…':c.address}</span></div>`:'';
+
+  return `<div class="ccard ${cls}">
+    <div class="ctop"><span class="cid">${c.complaintId}</span><span class="cst ${cls}">${isDR?'🗑 Delete Requested':stL}</span></div>
+    <div class="cprob">${c.problem}</div>
+    <div class="cmeta">
+      <div class="cmr">📍 <strong>${c.area}</strong> · ${c.street}</div>
+      ${gpsRow}${addrRow}
+      <div class="cmr">🕒 ${ds}, ${ts}</div>
+    </div>
+    <div class="cbadge" style="background:${color}14;border:1px solid ${color}30;color:${color}">🛡️ ${c.corporator} <span class="dtag">${c.divisionNum}</span></div>
+    ${c.image?`<img class="cimg" src="${c.image}" onclick="bi('${c.image}')" alt="Issue">`:`<div class="noimg">No image</div>`}
+    ${proof}${delBox}
+    ${acts?`<div class="cacts">${acts}</div>`:''}
+  </div>`;
+}
+
+// ── CONFIRM RESOLUTION ──
+function openConf(id){
+  const c=allC.find(x=>x.id===id);
+  if(!c||!c.resolutionImage){toast('warn','⚠️','No proof uploaded by corporator yet');return}
+  pConf=id;
+  document.getElementById('cimg').src=c.resolutionImage;
+  document.getElementById('cnote').textContent=c.resolutionNote?`📝 ${c.resolutionNote}`:'No additional note.';
+  opo('mconf');
+}
+async function doConfirm(){
+  if(!pConf)return;
+  ld(true);clo('mconf');
+  try{
+    const r=await api(`/api/complaints/${pConf}/status`,'PATCH',{status:'confirmed'});
+    if(!r.success){toast('error','❌',r.message);return}
+    await loadAll();toast('success','✅','Resolution confirmed!');
+  }finally{ld(false)}
+}
+//
+async function markNotResolved(){
+  if(!pConf) return;
+
+  ld(true);
+  clo('mconf');
+
+  try{
+    const r = await api(`/api/complaints/${pConf}/not-resolved`, 'PATCH');
+
+    if(!r.success){
+      toast('error','❌',r.message);
+      return;
+    }
+
+    toast('info','⚠️','Marked as not resolved. Corporator notified!');
+    await loadAll();
+
+  }finally{
+    ld(false);
+  }
+}
+// ── DELETE APPROVAL ──
+function openDel(id,cid){pDel=id;pDelCid=cid;document.getElementById('dcid').textContent=cid;opo('mdel')}
+async function doApprove(){
+  if(!pDel)return;
+  ld(true);clo('mdel');
+  try{
+    const r=await api(`/api/complaints/${pDel}/confirm-delete`,'DELETE');
+    if(!r.success){toast('error','❌',r.message);return}
+    await loadAll();toast('success','🗑','Complaint deleted.');
+  }finally{ld(false)}
+}
+async function doReject(){clo('mdel');if(pDel)await doRejDelId(pDel);}
+async function doRejDelId(id){
+  ld(true);
+  try{
+    const r=await api(`/api/complaints/${id}/reject-delete`,'PATCH');
+    if(!r.success){toast('error','❌',r.message);return}
+    await loadAll();toast('info','❌','Delete request rejected.');
+  }finally{ld(false)}
+}
+
+// ── NOTIFICATIONS (from MongoDB) ──
+async function loadNotifCount(){
+  try{
+    const r=await api('/api/notifications/unread-count','GET');
+    if(r.success) updateNBadge(r.count);
+  }catch(e){}
+}
+async function loadNotifs(){
+  try{
+    const r=await api('/api/notifications','GET');
+    if(!r.success)return;
+    const list=document.getElementById('nfl');
+    if(!r.notifications.length){list.innerHTML='<div class="empty"><div class="ei">🔕</div><p>No notifications yet</p></div>';return;}
+    list.innerHTML=r.notifications.map(n=>{
+      const dt=new Date(n.createdAt);
+      const ts=dt.toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+      const typeColor={success:'rgba(16,217,160,.15)',info:'rgba(0,212,255,.15)',warning:'rgba(251,191,36,.15)',danger:'rgba(239,68,68,.15)'}[n.type]||'rgba(0,212,255,.1)';
+      return `<div class="nfitem ${n.read?'':'unread'}" onclick="markRead('${n.id}',this)">
+        <div class="nfav" style="background:${typeColor}">${n.icon}</div>
+        <div class="nfbody"><strong>${n.title}</strong><p>${n.message}</p></div>
+        <span class="nftime">${ts}</span>
+      </div>`;
+    }).join('');
+    updateNBadge(r.unread);
+  }catch(e){}
+}
+async function markRead(id,el){
+  el.classList.remove('unread');
+  await api(`/api/notifications/${id}/read`,'PATCH').catch(()=>{});
+}
+async function markAllRead(){
+  try{await api('/api/notifications/read-all','PATCH');clearNDot();}catch(e){}
+}
+async function clearNotifs(){markAllRead();loadNotifs();}
+function updateNBadge(cnt){
+  const b=document.getElementById('bn');
+  if(cnt>0){b.textContent=cnt;b.style.display='block';document.getElementById('ndot').classList.add('on');}
+  else{b.style.display='none';document.getElementById('ndot').classList.remove('on');}
+}
+function clearNDot(){document.getElementById('ndot').classList.remove('on');}
+function startNotifPoll(){
+  notifPollTimer=setInterval(loadNotifCount,15000); // check every 15s
+}
+// Local badge add (for immediate feedback before DB roundtrip)
+function addLocalNotif(icon,msg){toast('info',icon,msg);}
+
+// ── UTILS ──
+async function api(url,method='GET',body=null){
+  const opts={method,headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok}};
+  if(body)opts.body=JSON.stringify(body);
+  const r=await fetch(API+url,opts);return r.json();
+}
+function opo(id){document.getElementById(id).classList.add('active')}
+function clo(id){document.getElementById(id).classList.remove('active')}
+function bi(src){document.getElementById('mie').src=src;opo('mimg')}
+function ld(on){document.getElementById('ldr').className='ldr'+(on?' on':'')}
+function toast(type,icon,msg){
+  const w=document.getElementById('tw'),t=document.createElement('div');
+  t.className=`tos ${type}`;t.innerHTML=`<span style="font-size:17px">${icon}</span><span>${msg}</span>`;
+  w.appendChild(t);setTimeout(()=>t.remove(),3600);
+}
+</script>
+</body>
+</html>

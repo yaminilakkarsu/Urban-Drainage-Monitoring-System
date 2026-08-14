@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UDIRMS – Warangal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06090f;color:#dde6f0;font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.03)1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.03)1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:500px;background:radial-gradient(ellipse,rgba(0,212,255,.09)0%,transparent 70%);pointer-events:none}
+.wrap{position:relative;z-index:1;text-align:center;animation:up .6s ease}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.18);border-radius:20px;padding:6px 16px;font-size:12.5px;color:#00d4ff;font-weight:600;margin-bottom:22px;letter-spacing:.04em}
+h1{font-family:'Syne',sans-serif;font-size:clamp(26px,5vw,46px);font-weight:800;line-height:1.15;margin-bottom:14px}
+h1 span{background:linear-gradient(135deg,#00d4ff,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:15.5px;color:#7a96b4;max-width:520px;margin:0 auto 36px;line-height:1.65}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:660px;width:100%;margin:0 auto}
+.card{background:#0f1b2d;border:1.5px solid #234268;border-radius:20px;padding:30px 24px;cursor:pointer;transition:all .25s;text-decoration:none;display:block;text-align:center}
+.card:hover{border-color:#00d4ff;transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.card:hover .ico{box-shadow:0 8px 28px rgba(0,212,255,.4)}
+.ico{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 15px;transition:box-shadow .25s}
+.ico.c{background:linear-gradient(135deg,#10d9a0,#0ea5e9)}
+.ico.a{background:linear-gradient(135deg,#00d4ff,#a78bfa)}
+.card h3{font-family:'Syne',sans-serif;font-size:19px;margin-bottom:8px}
+.card p{font-size:13.5px;color:#7a96b4;line-height:1.5}
+.arr{margin-top:18px;color:#00d4ff;font-size:20px}
+@media(max-width:500px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="grid"></div><div class="glow"></div>
+<div class="wrap">
+  <div class="badge">🌊 Warangal Municipal Corporation · Telangana</div>
+  <h1>Urban Drainage <span>Issue Reporting</span><br>& Monitoring System</h1>
+  <p class="sub">Report drainage problems instantly. Authorities resolve with proof. You confirm. Complete accountability at every step.</p>
+  <div class="cards">
+    <a href="/citizen" class="card">
+      <div class="ico c">🧑</div>
+      <h3>Citizen Portal</h3>
+      <p>Sign up, report drainage issues with auto-tracked location, track status & confirm resolutions.</p>
+      <div class="arr">→</div>
+    </a>
+    <a href="/corporator" class="card">
+      <div class="ico a">🛡️</div>
+      <h3>Corporator Portal</h3>
+      <p>Login as division authority. Manage complaints, view exact citizen GPS location, resolve with proof.</p>
+      <div class="arr">→</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>
